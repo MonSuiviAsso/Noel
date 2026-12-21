@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noël — Cadeaux surprises</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+    h1 { text-align: center; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; max-width: 960px; margin: 0 auto; }
+    .card {
+      aspect-ratio: 1 / 1; background: #1e293b; border: 2px solid #334155; border-radius: 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      cursor: pointer; transition: transform .15s, border-color .15s; padding: 12px; text-align: center;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #f59e0b; }
+    .card.done { border-color: #22c55e; opacity: .85; }
+    .name { font-size: 1.25rem; font-weight: 700; }
+    .tag { font-size: .9rem; color: #cbd5e1; }
+    dialog { border: none; border-radius: 16px; padding: 20px; max-width: 480px; width: 92%; background: #1e293b; color: #f8fafc; }
+    dialog::backdrop { background: rgba(0,0,0,.7); }
+    dialog img { width: 100%; border-radius: 12px; display: block; margin: 12px 0; }
+    .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; }
+    button { border: none; border-radius: 10px; padding: 10px 14px; cursor: pointer; font-weight: 600; }
+    .primary { background: #f59e0b; color: #0f172a; }
+    .secondary { background: #334155; color: #f8fafc; }
+  </style>
+</head>
+<body>
+  <h1>🎄 Les 5 cadeaux surprises</h1>
+  <div class="grid" id="grid"></div>
+
+  <dialog id="modal">
+    <h2 id="mTitle"></h2>
+    <p id="mHint"></p>
+    <img id="mImg" alt="Indice photo" />
+    <div class="actions">
+      <button class="secondary" id="closeBtn">Fermer</button>
+      <button class="primary" id="doneBtn">Marquer comme trouvé</button>
+    </div>
+  </dialog>
+
+  <script>
+    const gifts = [
+      { id: 1, name: "Léo",   label: "Cadeau 1", hint: "Indice : angle très serré.", img: "assets/c1.jpg" },
+      { id: 2, name: "Chloé", label: "Cadeau 2", hint: "Indice : regarde à hauteur d'yeux.", img: "assets/c2.jpg" },
+      { id: 3, name: "Léo",   label: "Cadeau 3", hint: "Indice : ça craint la chaleur.", img: "assets/c3.jpg" },
+      { id: 4, name: "Chloé", label: "Cadeau 4", hint: "Indice : pas dans le salon.", img: "assets/c4.jpg" },
+      { id: 5, name: "Duo",   label: "Cadeau 5", hint: "Indice : le dernier du lot.", img: "assets/c5.jpg" },
+    ];
+    const doneKey = "noel_gifts_done_v1";
+    const done = new Set(JSON.parse(localStorage.getItem(doneKey) || "[]"));
+    const grid = document.getElementById("grid");
+    const modal = document.getElementById("modal");
+    let currentId = null;
+
+    function render() {
+      grid.innerHTML = "";
+      gifts.forEach(g => {
+        const el = document.createElement("div");
+        el.className = "card" + (done.has(g.id) ? " done" : "");
+        el.innerHTML = `<div class="name">${g.name}</div><div class="tag">${g.label}${done.has(g.id) ? " ✓" : ""}</div>`;
+        el.onclick = () => {
+          currentId = g.id;
+          document.getElementById("mTitle").textContent = `${g.name} — ${g.label}`;
+          document.getElementById("mHint").textContent = g.hint;
+          document.getElementById("mImg").src = g.img;
+          modal.showModal();
+        };
+        grid.appendChild(el);
+      });
+    }
+
+    document.getElementById("closeBtn").onclick = () => modal.close();
+    document.getElementById("doneBtn").onclick = () => {
+      if (currentId !== null) {
+        done.add(currentId);
+        localStorage.setItem(doneKey, JSON.stringify([...done]));
+        render();
+        modal.close();
+      }
+    };
+    render();
+  </script>
+</body>
+</html>
