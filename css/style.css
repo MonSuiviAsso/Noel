@@ -157,6 +157,14 @@ h1 {
   text-decoration: underline;
 }
 
+.media-cadre--compact img {
+  width: auto;
+  max-width: 100%;
+  max-height: 52vh;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
 /* Pied de cadre (équivalent du "Joyeux Noël") */
 .footer-noel {
   font-size: 13px;
