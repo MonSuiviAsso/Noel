@@ -1,1 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Livraison 03 — Coordonnées</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="theme-noel" data-delivery="03">
+  <main class="container">
+    <a class="back" href="../index.html">← Retour à l’accueil</a>
 
+    <div class="badge">🎄 ✨ 🧭</div>
+    <p class="badge">Transmission d’expédition</p>
+
+    <h1>Et si on voyageait ?</h1>
+
+    <div class="encart" style="text-align: center;">
+      L’expédition change de cap. Entrez ces coordonnées dans une carte — ou suivez le signal — pour découvrir la suite :
+      <p id="coords" style="font-size: 20px; font-weight: 700; color: #f6d365; letter-spacing: 0.5px; margin: 14px 0 0; word-break: break-word;">
+        14.611482064038649, -61.06955813778678
+      </p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn" id="btn-copy">Copier les coordonnées</button>
+      <a
+        class="btn"
+        href="https://www.google.com/maps/search/?api=1&query=14.611482064038649,-61.06955813778678"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Ouvrir dans Maps
+      </a>
+    </div>
+
+    <p id="copy-feedback" class="footer-noel" aria-live="polite"></p>
+    <div class="footer-noel">❄️ Joyeux Noël ❄️</div>
+  </main>
+
+  <script src="../js/app.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById("btn-copy");
+      const coords = document.getElementById("coords");
+      const feedback = document.getElementById("copy-feedback");
+      if (!btn || !coords || !feedback) return;
+
+      btn.addEventListener("click", async () => {
+        const text = coords.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          feedback.textContent = "Coordonnées copiées.";
+        } catch {
+          feedback.textContent = "Copie impossible : sélectionnez-les manuellement.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
